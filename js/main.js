@@ -61,8 +61,8 @@ My main development experience is with Bluetrum AB56xx wearable platforms, with 
                         <h4>Hunan Chemical Industry Polytechnic | Software Technology</h4>
                         <p class="timeline-note"><strong>Core Courses:</strong> Programming Fundamentals (C/C++), Data Structures and Algorithms, Linux Technology and Applications, Software Engineering, Python Programming, Database Principles.</p>
 
-                        <h4>Head of the Student Union Office | College Course Assistant | Class Adviser Assistant</h4>
-                        <p class="timeline-note">Helped organize college activities and support daily office operations; assisted instructors with classroom arrangements, teaching materials, and assignment grading; supported class management and first-year students' day-to-day needs during their military training period.</p>
+                        <h4>Head of the Student Union Office | Learning Advisor, Mathematical Modeling Association | Class Adviser Assistant</h4>
+                        <p class="timeline-note">Helped organize college events and manage daily office work. Promoted Mathematical Modeling Association events and answered students’ questions about mathematical modeling. Assisted with class management and helped first-year students with day-to-day needs during military training.</p>
 
 
                     </div>
@@ -142,8 +142,8 @@ My main development experience is with Bluetrum AB56xx wearable platforms, with 
                         <h4>湖南化工职业技术学院 | 软件技术</h4>
                         <p class="timeline-note"><strong>核心课程：</strong>C/C++ 程序设计基础、数据结构与算法、Linux 技术与应用、软件工程、Python 程序设计、数据库原理。</p>
 
-                        <h4>学生会办公室部门主任 | 学院课程助理 | 班主任助理</h4>
-                        <p class="timeline-note">协助策划与组织学院活动、处理办公室日常事务；协助教师安排授课场地、准备教学材料及开展课程作业评分；在新生军训期间协助班级管理和日常事务协调。</p>
+                        <h4>学生会办公室部门主任 | 数学建模协会学习顾问 | 班主任助理</h4>
+                        <p class="timeline-note">协助策划和组织学院活动，处理办公室日常事务。推广数学建模协会活动，解答同学在学习数学建模时遇到的问题。在新生军训期间协助管理班级，协调日常事务。</p>
                        
                     </div>
                 </div>
