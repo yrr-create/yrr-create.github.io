@@ -21,7 +21,7 @@ My main development experience is with Bluetrum AB56xx wearable platforms, with 
                 expContent: `
                 <div class="timeline-item">
                     <div class="timeline-date">
-                        <span class="date-tag">Nov 2023 - Apr 2027</span>
+                        <span class="date-tag">Nov 2022 - Apr 2027</span>
                     </div>
                     <div class="timeline-content">
                         <h3>Embedded Firmware Engineer</h3>
@@ -102,7 +102,7 @@ My main development experience is with Bluetrum AB56xx wearable platforms, with 
                 expContent: `
                 <div class="timeline-item">
                     <div class="timeline-date">
-                        <span class="date-tag">2023年11月 - 2027年4月</span>
+                        <span class="date-tag">2022年11月 - 2027年4月</span>
                     </div>
                     <div class="timeline-content">
                         <h3>嵌入式固件工程师</h3>
