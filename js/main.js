@@ -78,7 +78,7 @@ My main development experience is with Bluetrum AB56xx wearable platforms, with 
                 contactEmail: "3305855572@qq.com",
                 cvText: "Download CV",
                 attachmentText: "Download Attachments",
-                cvFile: "CV/Yi_Rongrong_Embedded_Firmware_Engineer_CV.pdf",
+                cvFile: "CV/Yi_Rongrong_CV_Public_EN.pdf",
                 langBtn: "English"
             },
             zh: {
@@ -158,7 +158,7 @@ My main development experience is with Bluetrum AB56xx wearable platforms, with 
                 contactEmail: "3305855572@qq.com",
                 cvText: "下载简历",
                 attachmentText: "下载附件",
-                cvFile: "CV/嵌入式软件工程师-易蓉蓉的简历.pdf",
+                cvFile: "CV/Yi_Rongrong_CV_Public_ZH.pdf",
                 langBtn: "中文"
             }
         };
