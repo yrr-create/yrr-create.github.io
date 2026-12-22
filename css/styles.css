@@ -1,0 +1,935 @@
+html {
+            overflow-x: hidden;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+            color: #243447;
+            background: linear-gradient(135deg, #e8eff4 0%, #d4e0e8 100%);
+            -webkit-font-smoothing: antialiased;
+            text-rendering: geometricPrecision;
+            overflow-x: hidden;
+            padding-top: 64px;
+        }
+
+        ::selection {
+            background: #c9dff2;
+        }
+
+        /* ========== 导航栏样式 ========== */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+
+        .nav-brand {
+            font-size: 18px;
+            font-weight: 500;
+            text-decoration: none;
+            color: #243447;
+            letter-spacing: 2px;
+            transition: opacity 0.2s;
+        }
+
+        .nav-brand:hover {
+            opacity: 0.7;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+        }
+
+        .nav-menu li a {
+            text-decoration: none;
+            color: #4a5568;
+            font-size: 15px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            transition: color 0.2s;
+        }
+
+        .nav-menu li a:hover {
+            color: #09283f;
+        }
+
+        .lang-btn {
+            background: none;
+            border: 1.5px solid #4a5568;
+            color: #4a5568;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 6px 14px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            letter-spacing: 0.5px;
+        }
+
+        .lang-btn:hover {
+            background: #4a5568;
+            color: white;
+            border-color: #4a5568;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding-top: 126px;
+            }
+            .nav-container {
+                flex-direction: column;
+                height: auto;
+                padding: 12px 24px;
+                gap: 10px;
+            }
+            .nav-menu {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .lang-btn {
+                padding: 4px 12px;
+                font-size: 12px;
+            }
+        }
+
+        /*补充下划线记录当前的页面*/
+        .nav-menu a {
+            position: relative;
+            text-decoration: none;
+            color: #4a5568;
+            transition: color 0.2s;
+
+        }
+
+        .nav-menu a.active {
+            color: #1a3f5c;
+            font-weight: 600;
+        }
+
+        .nav-menu a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #2c5f8a;
+
+            border-radius: 2px;
+        }
+
+        /* ========== 卡片容器 ========== */
+        .hero-card {
+            max-width: 1100px;
+            margin: 40px auto;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(2px);
+            border-radius: 48px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            padding: 48px 40px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hero-card:hover {
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ========== Hero 区域 ========== */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 52px;
+        }
+
+        .hero-profile {
+            flex: 0 0 240px;
+            width: 240px;
+            max-width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero-image {
+            flex-shrink: 0;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 36%;
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 0;
+            text-align: center;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 68px;
+            font-weight: 400;
+            line-height: 1.05;
+            letter-spacing: 6px;
+            background: linear-gradient(135deg, #243447 0%, #3a5a74 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .subtitle {
+            margin: 22px 0 0;
+            font-size: 18px;
+            font-weight: 350;
+            line-height: 1.2;
+            letter-spacing: 5px;
+            color: #4a6a85;
+        }
+
+        .intro-box {
+            background: linear-gradient(135deg, #eef5fc 0%, #dceaf3 100%);
+            border-radius: 24px;
+            padding: 24px 32px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            width: 100%;
+            box-sizing: border-box;
+            margin-top: 30px;
+        }
+
+        .intro-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .intro-box h2 {
+            margin: 0 0 12px 0;
+            font-size: 22px;
+            font-weight: 500;
+            color: #2c5f8a;
+            letter-spacing: 1px;
+        }
+
+        .intro-box p {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 400;
+            line-height: 1.7;
+            letter-spacing: 0.3px;
+            color: #3a5568;
+            text-transform: none;
+        }
+
+        @media (max-width: 768px) {
+
+            .project-card {
+                flex-direction: column;  /* 垂直排列 */
+            }
+            .project-image {
+                width: 100%;             /* 图片占满宽度 */
+                min-height: 200px;
+                height: auto;
+            }
+            .project-content {
+                padding: 20px 24px;
+            }
+            .hero-card {
+                margin: 20px;
+                padding: 28px 20px;
+                border-radius: 32px;
+            }
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                gap: 22px;
+            }
+            .hero-content {
+                text-align: center;
+            }
+            .hero-profile {
+                flex-basis: auto;
+            }
+            .hero-image {
+                width: 180px;
+                height: 180px;
+            }
+            h1 {
+                font-size: 38px;
+                letter-spacing: 3px;
+            }
+            .subtitle {
+                font-size: 14px;
+                letter-spacing: 3px;
+            }
+            .intro-box {
+                margin-top: 20px;
+                padding: 20px 20px;
+            }
+            .intro-box h2 {
+                font-size: 18px;
+            }
+            .intro-box p {
+                font-size: 13px;
+                line-height: 1.6;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-card {
+                width: calc(100% - 28px);
+                margin: 16px auto;
+                padding: 24px 16px 28px;
+                border-radius: 28px;
+            }
+            .hero {
+                gap: 18px;
+            }
+            h1 {
+                font-size: 34px;
+                letter-spacing: 2px;
+            }
+            .subtitle {
+                font-size: 13px;
+                letter-spacing: 2px;
+            }
+        }
+
+        section {
+            scroll-margin-top: 80px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 400;
+            letter-spacing: 4px;
+            margin-bottom: 48px;
+            background: linear-gradient(135deg, #243447 0%, #3a5a74 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 28px;
+                margin-bottom: 32px;
+            }
+        }
+
+
+        /* ========== Portfolio 区块 - 卡片轮播样式 ========== */
+        #portfolio {
+            scroll-margin-top: 80px;
+        }
+
+        .portfolio-card {
+            max-width: 1100px;
+            margin: 40px auto;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(2px);
+            border-radius: 48px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            padding: 48px 40px;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .portfolio-card:hover {
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.2);
+        }
+
+        /* 项目容器 - 轮播 */
+        .projects-container {
+            display: none;
+        }
+
+        .projects-container.active-container {
+            display: block;
+        }
+
+        .carousel {
+            position: relative;
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            display: flex;           /* flex 左右布局 */
+            flex-direction: row;     /* 水平排列 */
+            align-items: stretch;    /* 拉伸对齐 */
+            min-height: 300px;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-image {
+            flex: 0 0 33.333%;       /* 图片占卡片 2/6 */
+            min-width: 0;
+            overflow: hidden;
+            background: #dceaf3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            box-sizing: border-box;
+            cursor: zoom-in;
+        }
+
+        .project-image.has-video {
+            cursor: default;
+        }
+
+        .project-image img,
+        .project-image video {
+            width: 100%;
+            height: 100%;
+            max-height: none;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        /* Crop the original photographs in the card; the lightbox keeps the full image. */
+        .project-crop {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+        .project-crop-sq905 {
+            width: 100%;
+            max-width: 300px;
+            aspect-ratio: 330 / 210;
+        }
+        .project-crop-qb806 {
+            width: 170px;
+            max-width: 100%;
+            aspect-ratio: 150 / 190;
+        }
+        .project-crop img {
+            position: absolute;
+            max-width: none;
+            border-radius: 0;
+        }
+        .project-crop-sq905 img {
+            width: 161.818%;
+            height: 248.571%;
+            left: -16.667%;
+            top: -71.429%;
+        }
+        .project-crop-qb806 img {
+            width: 178%;
+            height: 224.737%;
+            left: -76.667%;
+            top: -123.684%;
+        }
+
+        .image-lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 16px;
+            padding: 48px 24px;
+            background: rgba(20, 35, 50, 0.82);
+            backdrop-filter: blur(6px);
+        }
+
+        .image-lightbox.open {
+            display: flex;
+        }
+
+        .image-lightbox img {
+            max-width: min(92vw, 1100px);
+            max-height: 78vh;
+            object-fit: contain;
+            border-radius: 16px;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+            background: #f7fbfd;
+        }
+
+        .image-lightbox p {
+            margin: 0;
+            max-width: min(92vw, 900px);
+            color: #f5fbff;
+            font-size: 15px;
+            text-align: center;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 24px;
+            right: 28px;
+            width: 42px;
+            height: 42px;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            font-size: 30px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .lightbox-close:hover,
+        .lightbox-close:focus-visible {
+            background: rgba(255, 255, 255, 0.22);
+            outline: none;
+        }
+
+        .project-content {
+            flex: 1 1 66.667%;       /* 文字占卡片 4/6 */
+            min-width: 0;
+            padding: 28px 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;  /* 垂直居中 */
+            position: relative;
+        }
+
+        .project-card.detail-open .project-content {
+            justify-content: flex-start;
+            padding: 28px 36px 32px;
+        }
+
+        .project-content h3 {
+            margin: 0 0 10px 0;
+            font-size: 24px;
+            font-weight: 600;
+            color: #243447;
+        }
+
+        .project-content p {
+            margin: 0;
+            font-size: 15px;
+            line-height: 1.6;
+            color: #4a6a85;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .project-tags span {
+            background: rgba(44, 95, 138, 0.12);
+            color: #2c5f8a;
+            font-size: 12px;
+            font-weight: 500;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        .project-more-btn {
+            position: absolute;
+            right: 24px;
+            bottom: 20px;
+            width: 36px;
+            height: 28px;
+            border: none;
+            background: transparent;
+            color: #2c5f8a;
+            font-size: 26px;
+            line-height: 1;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        .project-more-btn:hover,
+        .project-more-btn:focus-visible {
+            color: #1a3f5c;
+            transform: translateY(-1px);
+            outline: none;
+        }
+
+        .project-back-btn {
+            align-self: flex-start;
+            border: none;
+            background: transparent;
+            color: #2c5f8a;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 0;
+            margin: 0 0 18px 0;
+            cursor: pointer;
+        }
+
+        .project-back-btn:hover,
+        .project-back-btn:focus-visible {
+            color: #1a3f5c;
+            outline: none;
+        }
+
+        .project-key-work {
+            margin: 2px 0 0 0;
+            padding-left: 20px;
+            color: #4a6a85;
+            font-size: 14px;
+            line-height: 1.55;
+        }
+
+        .project-key-work li {
+            margin-bottom: 8px;
+        }
+
+        /* 导航按钮 */
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            color: #2c5f8a;
+            border: none;
+            width: 32px;
+            height: 48px;
+            border-radius: 0;
+            cursor: pointer;
+            font-size: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            z-index: 10;
+        }
+
+        .carousel-btn:hover {
+            background: transparent;
+            color: #1a3f5c;
+            transform: translateY(-50%) scale(1.08);
+        }
+
+        .carousel.detail-open .carousel-btn,
+        .carousel.detail-open .carousel-dots {
+            display: none;
+        }
+
+        .carousel-btn.prev {
+            left: -38px;
+        }
+
+        .carousel-btn.next {
+            right: -38px;
+        }
+
+        /* 导航点 */
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 32px;
+            padding: 8px 0;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #c8d6e2;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .dot.active {
+            width: 28px;
+            border-radius: 5px;
+            background: linear-gradient(135deg, #2c5f8a 0%, #1a3f5c 100%);
+        }
+
+        .dot:hover {
+            background: #2c5f8a;
+            transform: scale(1.2);
+        }
+
+        @media (max-width: 900px) {
+            .carousel-btn.prev {
+                left: 8px;
+            }
+            .carousel-btn.next {
+                right: 8px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .portfolio-card {
+                margin: 20px;
+                padding: 28px 20px;
+                border-radius: 32px;
+            }
+            .project-card {
+                flex-direction: column;
+                min-height: auto;
+            }
+            .project-image {
+                flex-basis: auto;
+                width: 100%;
+                height: 180px;
+                min-height: auto;
+            }
+            .project-crop-sq905 {
+                max-width: 226px;
+            }
+            .project-crop-qb806 {
+                width: 110px;
+            }
+            .project-content {
+                padding: 20px 24px;
+            }
+            .project-card.detail-open .project-content {
+                padding: 22px 24px 26px;
+            }
+            .project-content h3 {
+                font-size: 18px;
+            }
+            .project-content p {
+                font-size: 13px;
+            }
+            .project-more-btn {
+                right: 18px;
+                bottom: 14px;
+            }
+            .project-key-work {
+                font-size: 13px;
+                line-height: 1.5;
+            }
+            .carousel-btn {
+                width: 28px;
+                height: 44px;
+                font-size: 28px;
+            }
+            .carousel-btn.prev {
+                left: 6px;
+            }
+            .carousel-btn.next {
+                right: 6px;
+            }
+        }
+
+
+        /* ========== Contact 区块 ========== */
+        #contact {
+            scroll-margin-top: 80px;
+        }
+
+        .contact-card {
+            max-width: 1100px;
+            margin: 40px auto;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(2px);
+            border-radius: 48px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            padding: 48px 40px;
+            text-align: center;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .contact-card:hover {
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.2);
+        }
+
+        .contact-details {
+            max-width: 860px;
+            margin: 0 auto 36px auto;
+            text-align: center;
+        }
+
+        .contact-detail {
+            overflow-wrap: anywhere;
+        }
+
+        .contact-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2c5f8a;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .contact-value {
+            color: #3d5f79;
+            font-size: 16px;
+            line-height: 1.55;
+            text-decoration: none;
+        }
+
+        a.contact-value:hover {
+            color: #1a3f5c;
+            text-decoration: underline;
+        }
+
+        .hero-actions {
+            display: flex;
+            width: 100%;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 16px 24px;
+            flex-wrap: wrap;
+            margin-top: 24px;
+        }
+
+        .hero-actions .contact-value {
+            overflow-wrap: anywhere;
+            min-width: 0;
+        }
+
+        .hero-actions .contact-value,
+        .hero-actions .cv-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            min-height: 44px;
+            max-width: 100%;
+            border: 1px solid #b9c7d1;
+            border-radius: 40px;
+            background: transparent;
+            color: #2c5f8a;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 1.4;
+            letter-spacing: 0;
+            padding: 10px 24px;
+            text-decoration: none;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .hero-profile .hero-actions > * {
+            width: 100%;
+        }
+
+        .hero-actions a:hover {
+            background: #eef5fc;
+            border-color: #4a6a85;
+        }
+
+        .hero-actions .attachment-btn:disabled {
+            color: #2c5f8a;
+            -webkit-text-fill-color: #2c5f8a;
+            opacity: 1;
+            cursor: not-allowed;
+        }
+
+        .cv-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #2c5f8a 0%, #1a3f5c 100%);
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 500;
+            padding: 14px 36px;
+            border-radius: 40px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .cv-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+        }
+
+        .attachment-btn:disabled {
+            font-family: inherit;
+            border: 1px solid #b9c7d1;
+            background: transparent;
+            color: #697b88;
+            box-shadow: none;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .cv-btn-secondary {
+            background: transparent;
+            color: #2c5f8a;
+            border: 1px solid rgba(44, 95, 138, 0.45);
+            box-shadow: none;
+        }
+
+        .cv-btn-secondary:hover {
+            background: rgba(44, 95, 138, 0.08);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        .social-icon {
+            color: #4a6a85;
+            transition: all 0.2s ease;
+            display: inline-block;
+        }
+
+        .social-icon:hover {
+            color: #2c5f8a;
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 768px) {
+            .contact-card {
+                margin: 20px;
+                padding: 32px 24px;
+                border-radius: 32px;
+            }
+            .contact-details {
+                margin-bottom: 28px;
+            }
+            .cv-btn {
+                font-size: 16px;
+                padding: 12px 28px;
+            }
+            .social-links {
+                gap: 24px;
+            }
+        }
